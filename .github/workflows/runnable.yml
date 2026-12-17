@@ -51,6 +51,12 @@ jobs:
             ${{ runner.os }}-gradle-
       - name: Install Melos and bootstrap
         uses: bluefireteam/melos-action@v3
+      - name: Show Melos versions
+        # melos-action installs the latest Melos globally, which hands over to
+        # the version that the root pubspec.yaml resolves to.
+        run: |
+          echo "Global: $(dart pub global list | grep '^melos ')"
+          echo "Workspace: melos $(melos --version)"
       - name: Check Dart code formatting
         run: melos exec -- "dart format . -o none --set-exit-if-changed"
       - name: Analyze
@@ -98,6 +104,12 @@ jobs:
             ${{ runner.os }}-pods-
       - name: Install Melos and bootstrap
         uses: bluefireteam/melos-action@v3
+      - name: Show Melos versions
+        # melos-action installs the latest Melos globally, which hands over to
+        # the version that the root pubspec.yaml resolves to.
+        run: |
+          echo "Global: $(dart pub global list | grep '^melos ')"
+          echo "Workspace: melos $(melos --version)"
       - name: Build iOS debug with melos
         run: ${{ matrix.build_cmd }}
 
@@ -138,6 +150,12 @@ jobs:
             ${{ runner.os }}-pods-
       - name: Install Melos and bootstrap
         uses: bluefireteam/melos-action@v3
+      - name: Show Melos versions
+        # melos-action installs the latest Melos globally, which hands over to
+        # the version that the root pubspec.yaml resolves to.
+        run: |
+          echo "Global: $(dart pub global list | grep '^melos ')"
+          echo "Workspace: melos $(melos --version)"
       - name: Configure Swift Package Manager
         run: |
           if [ "${{ matrix.spm }}" = "swift-package-manager" ]; then
@@ -210,6 +228,12 @@ jobs:
             ${{ runner.os }}-pods-
       - name: Install Melos and bootstrap
         uses: bluefireteam/melos-action@v3
+      - name: Show Melos versions
+        # melos-action installs the latest Melos globally, which hands over to
+        # the version that the root pubspec.yaml resolves to.
+        run: |
+          echo "Global: $(dart pub global list | grep '^melos ')"
+          echo "Workspace: melos $(melos --version)"
       - name: Configure Swift Package Manager
         run: |
           if [ "${{ matrix.spm }}" = "swift-package-manager" ]; then
@@ -259,6 +283,12 @@ jobs:
             ${{ runner.os }}-gradle-
       - name: Install Melos and bootstrap
         uses: bluefireteam/melos-action@v3
+      - name: Show Melos versions
+        # melos-action installs the latest Melos globally, which hands over to
+        # the version that the root pubspec.yaml resolves to.
+        run: |
+          echo "Global: $(dart pub global list | grep '^melos ')"
+          echo "Workspace: melos $(melos --version)"
       - name: Build legacy Kotlin APK
         run: melos run try_build_apk
       - name: Verify legacy Kotlin project
@@ -305,4 +335,10 @@ jobs:
             ${{ runner.os }}-pub-git-
       - name: Install Melos and bootstrap
         uses: bluefireteam/melos-action@v3
+      - name: Show Melos versions
+        # melos-action installs the latest Melos globally, which hands over to
+        # the version that the root pubspec.yaml resolves to.
+        run: |
+          echo "Global: $(dart pub global list | grep '^melos ')"
+          echo "Workspace: melos $(melos --version)"
       - run: melos run try_build_web
